@@ -25,19 +25,17 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
-            steps {
-                echo 'Deploying website to Nginx...'
+       stage('Deploy') {
+    steps {
+        echo 'Deploying website to Nginx...'
 
-                sh '''
-                    sudo cp -r ./* /var/www/html/
-                    sudo chown -R www-data:www-data /var/www/html
-                    sudo chmod -R 755 /var/www/html
-                '''
+        sh '''
+            sudo cp -r ./* /var/www/html/
+        '''
 
-                echo 'Deployment completed'
-            }
-        }
+        echo 'Deployment completed'
+    }
+}
 
         stage('Verify') {
             steps {
